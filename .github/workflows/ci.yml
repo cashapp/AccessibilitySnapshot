@@ -14,14 +14,14 @@ jobs:
       matrix:
         include:
           - platform: iOS_17
-            runner: macOS-14
+            runner: macOS-15
           - platform: visionOS_27
             runner: xcode-27
             xcode-version: '27'
       fail-fast: false
     steps:
       - name: Checkout Repo
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # ratchet:actions/checkout@v4
+        uses: actions/checkout@v4.2.2
       - name: Select Xcode Version
         if: matrix.xcode-version
         run: sudo xcode-select -s /Applications/Xcode_${{ matrix.xcode-version }}.app
@@ -35,7 +35,7 @@ jobs:
     runs-on: xcode-27
     steps:
       - name: Checkout Repo
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # ratchet:actions/checkout@v4
+        uses: actions/checkout@v4.2.2
       - name: Swift Test
         run: swift test --package-path AccessibilitySnapshotModel
 
@@ -44,7 +44,7 @@ jobs:
     runs-on: xcode-27
     steps:
       - name: Checkout Repo
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # ratchet:actions/checkout@v4
+        uses: actions/checkout@v4.2.2
       - name: Validate Localized Strings
         run: Scripts/ValidateLocalizedStrings.swift
 
@@ -57,7 +57,7 @@ jobs:
           # `demo` picks the host app variant: apps built with the iOS 27 SDK must adopt the scene life cycle, so
           # Xcode 27 legs test against the scene-based AccessibilitySnapshotDemoScenes host.
           - platform: iOS_17
-            runner: macOS-14
+            runner: macOS-15
             device: "iPhone 15 Pro"
             os: "17.5"
             demo: AccessibilitySnapshotDemo
@@ -75,9 +75,9 @@ jobs:
       fail-fast: false
     steps:
       - name: Checkout Repo
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # ratchet:actions/checkout@v4
+        uses: actions/checkout@v4.2.2
       - name: Install mise
-        uses: jdx/mise-action@v2
+        uses: jdx/mise-action@v2.4.4
         with:
           experimental: true
       - name: Select Xcode Version
@@ -100,13 +100,13 @@ jobs:
         if: failure()
         run: zip -r TestResults-${{ matrix.platform }}.zip TestResults-*.xcresult
       - name: Upload Results
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # ratchet:actions/upload-artifact@v4
+        uses: actions/upload-artifact@v4.6.2
         if: failure()
         with:
           name: Test Results-(${{ matrix.platform }})
           path: TestResults-${{ matrix.platform }}.zip
       - name: Upload Reference Images
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # ratchet:actions/upload-artifact@v4
+        uses: actions/upload-artifact@v4.6.2
         if: failure()
         with:
           name: Reference Images-(${{ matrix.platform }})
